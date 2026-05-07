@@ -1,0 +1,2 @@
+{"sessionId":"0d24b2","runId":"pre-fix","hypothesisId":"H2","location":"backend/src/config/db.js:catch","message":"Mongo connection failed","data":{"errorName":"Error","errorMessage":"MONGO_URI is not defined in the .env file."},"timestamp":1778169268020}
+{"sessionId":"0d24b2","runId":"pre-fix","hypothesisId":"H2","location":"backend/src/config/db.js:catch","message":"Mongo connection failed","data":{"errorName":"Error","errorMessage":"MONGO_URI is not defined in the .env file."},"timestamp":1778169333393}

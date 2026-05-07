@@ -1,0 +1,22 @@
+# Security: Ignore all environment variables and secret keys
+.env
+.env.local
+*.json
+!package.json
+!package-lock.json
+serviceAccountKey.json
+
+# Performance: Ignore heavy dependency folders
+node_modules/
+backend/node_modules/
+coastwatch/node_modules/
+
+# Build outputs
+dist/
+build/
+coastwatch/dist/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+desktop.ini
