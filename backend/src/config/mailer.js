@@ -1,32 +1,27 @@
-const nodemailer = require("nodemailer");
-
-const port = Number(process.env.SMTP_PORT || 587);
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port,
-  secure: port === 465,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
-
 const sendOtpEmail = async (to, otp) => {
+  const url = process.env.OTP_MAILER_URL;
+  const token = process.env.OTP_MAILER_TOKEN;
+
+  if (!url || !token) {
+    throw new Error("OTP mailer URL or token is missing.");
+  }
+
   try {
-    await transporter.sendMail({
-      from: {
-        name: "CoastWatch",
-        address: process.env.SMTP_USER,
-      },
-      to,
-      subject: "Your CoastWatch Verification Code",
-      html: `<p>Your one-time password is: <b>${otp}</b>. It expires in 5 minutes.</p>`,
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token, to, otp }),
     });
 
-    console.log("OTP email sent successfully to", to);
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok || result?.ok !== true) {
+      throw new Error(result?.error || `Mailer request failed (${response.status}).`);
+    }
+
+    console.log("OTP email sent successfully.");
   } catch (error) {
-    console.error("Error sending OTP email:", error.message);
+    console.error("OTP email request failed:", error.message);
     throw new Error("Could not send OTP email.");
   }
 };
