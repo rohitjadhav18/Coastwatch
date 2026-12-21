@@ -1,29 +1,33 @@
-// src/config/mailer.js
-const nodemailer = require('nodemailer');
+const nodemailer = require("nodemailer");
 
-// ✨ TEMPORARY TEST: Hardcode credentials to bypass the .env file issue
+const port = Number(process.env.SMTP_PORT || 587);
+
 const transporter = nodemailer.createTransport({
-  host: "sandbox.smtp.mailtrap.io",
-  port: 2525,
+  host: process.env.SMTP_HOST,
+  port,
+  secure: port === 465,
   auth: {
-    user: "9e1031bb0f71c5", // 👈 No quotes
-    pass: "957a37e2fb9b3e", // 👈 No quotes
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
   },
 });
 
 const sendOtpEmail = async (to, otp) => {
-  // ... the rest of the file is unchanged
   try {
     await transporter.sendMail({
-      from: '"CoastWatch" <no-reply@coastwatch.com>',
-      to: to,
-      subject: 'Your CoastWatch Verification Code',
-      html: `<p>Your One-Time Password (OTP) is: <b>${otp}</b>. It will expire in 5 minutes.</p>`,
+      from: {
+        name: "CoastWatch",
+        address: process.env.SMTP_USER,
+      },
+      to,
+      subject: "Your CoastWatch Verification Code",
+      html: `<p>Your one-time password is: <b>${otp}</b>. It expires in 5 minutes.</p>`,
     });
-    console.log('OTP email sent successfully to', to);
+
+    console.log("OTP email sent successfully to", to);
   } catch (error) {
-    console.error('Error sending OTP email:', error);
-    throw new Error('Could not send OTP email.');
+    console.error("Error sending OTP email:", error.message);
+    throw new Error("Could not send OTP email.");
   }
 };
 
